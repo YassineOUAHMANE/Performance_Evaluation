@@ -87,3 +87,55 @@ The h-index rewards **consistent** impact, so one famous paper is not enough for
 - **Interpolation**: predicting *inside* the observed range (safe).
   **Extrapolation**: predicting *outside* the observed range (risky).
 - Always **plot the data before** fitting a regression.
+
+### What "linear" means
+- The model must be linear in the **parameters** (β), not in X.
+- **Y = β₀ + β₁e^X₁ + β₂log(X₂) + β₃X₃² + ε** is still linear: each term is a β times something.
+  You can call z = e^X₁ a new variable and use normal linear regression.
+- **Not linear**: when a parameter is inside a function or multiplied by another parameter,
+  e.g. Y = β₀ + e^(β₁X) + ε, or Y = β₀ + β₁β₂X + ε.
+- Notation (in R): `z ~ x1 + x2` means **z = a + b·x1 + c·x2 + ε**.
+
+### Assumptions (Gauss-Markov)
+- The noise ε has mean 0, is **independent**, and has the **same variance everywhere** (homoscedastic).
+- If this is true, the least squares estimators are **unbiased** (E[b̂] = b, E[â] = a)
+  and have the **smallest variance** among linear unbiased estimators.
+- **If the assumptions are broken, everything after is garbage**, even with R² = 1.
+- Use plots to check the assumptions:
+  - if the data is **quadratic**, a straight line is not a good model,
+  - if the residuals show a **structure**, there may be a dependency.
+
+### Coefficient of determination (R²)
+- **R² = 1 − (error knowing X) / (error without knowing X)**.
+- "Without knowing X" means always guessing the mean Ȳ.
+- So R² is the **part of the error we remove by using X**. Close to 1 means a better fit.
+- Look at the R example with homoscedastic data in the course (important).
+
+### Uncertainty
+- With many measurements, the estimators â and b̂ become **normal** (central limit theorem).
+- Few measurements → **big uncertainty**.
+- One model is better than another only if their **confidence intervals don't overlap**.
+- **Overfitting**: adding more and more variables makes the model fit the data better,
+  but it doesn't make it right. A simple model can also be wrong.
+- Sum of squared normal variables → χ² distribution. The ratio of two χ² (each divided by its
+  degrees of freedom) → **F distribution**. This is how we know how the test statistics behave.
+- **ANOVA**: for a discrete factor (groups A, B, C), compare the variance **between** the groups
+  with the variance **inside** the groups.
+
+---
+
+## 6. Experiment Design
+
+- If several people do the measurements, they will get **different values**: this is normal, it's the noise.
+- The experiment design tells us if our model is good, so the measurements must be done in **good conditions**.
+- **Outliers** come from bad conditions. Example from my quicksort benchmark: the laptop went to sleep
+  (on battery) during a run, and one measurement took 2390 s instead of 12 s.
+- If you have a doubt, **add more measurements**.
+- If you already know the model is linear, put the measurements in **two groups at the two ends** of X:
+  it gives the most precise slope.
+- **Order of the runs:**
+  - Bad: **A A A A B B B B**. If something changes in the middle (someone unplugs the charger),
+    only B gets the noise, and you wrongly think A is better.
+  - Better: **A B A B A B**.
+  - Best: **A B B A A B B A**, because A might leave something (cache, heat) that makes the next B behave differently,
+    so each one must come first as often as the other.
