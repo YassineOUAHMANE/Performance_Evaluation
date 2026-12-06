@@ -1,7 +1,7 @@
 # Homework : Reading and Reviewing Scientific Articles
 
 ## What I did
-For now, I have reviewed the **first eight articles**:
+For now, I have reviewed the **first ten articles**:
 1. [The Anatomy of a Large-Scale Hypertextual Web Search Engine](article_01_google_search_engine.md)
 2. [Attention Is All You Need](article_02_attention_is_all_you_need.md)
 3. [A Relational Model of Data for Large Shared Data Banks](article_03_relational_model_codd.md)
@@ -10,6 +10,8 @@ For now, I have reviewed the **first eight articles**:
 6. [Deep Factorization Model for Robust Recommendation](article_06_deepfact.md)
 7. [On the Refinement of DHTs](article_07_refinement_of_dhts.md)
 8. [Contrasting Congestion Control and the Producer-Consumer Problem Using Pleaseman](article_08_pleaseman.md)
+9. [Enhancing Sentiment Analysis through Text Classification Using Data Mining Approach](article_09_sentiment_analysis_data_mining.md)
+10. [A Machine Learning Approach for Anomaly Detection in Power Mixing Equipment Intelligent Bearing Fault Diagnosis](article_10_bearing_fault_diagnosis.md)
 
 For each article I checked:
 - **Is it worth reading?**
@@ -57,6 +59,6 @@ Also, a famous paper is not always a good one, so I checked the content and the 
 | 6 | [Deep Factorization Model](article_06_deepfact.md) | Done |
 | 7 | [On the Refinement of DHTs](article_07_refinement_of_dhts.md) | Done |
 | 8 | [Pleaseman](article_08_pleaseman.md) | Done |
-| 9 | Sentiment Analysis | To do |
-| 10 | Bearing Fault Diagnosis | To do |
+| 9 | [Sentiment Analysis](article_09_sentiment_analysis_data_mining.md) | Done |
+| 10 | [Bearing Fault Diagnosis](article_10_bearing_fault_diagnosis.md) | Done |
 | 11 | Writer's Block | To do |
