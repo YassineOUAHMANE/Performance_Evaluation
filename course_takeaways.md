@@ -139,3 +139,20 @@ The h-index rewards **consistent** impact, so one famous paper is not enough for
   - Better: **A B A B A B**.
   - Best: **A B B A A B B A**, because A might leave something (cache, heat) that makes the next B behave differently,
     so each one must come first as often as the other.
+- External noise can affect measurements. In computer experiments, other activity on the computer,
+  changes in temperature, or background processes can change the results. A video from the course
+  showed how external noise affects measurements.
+- Before an experiment, list the factors that could affect the result. Some factors are **controllable**
+  (we can set them, such as the input size); others are **uncontrollable** (we cannot fully control them,
+  such as background activity).
+- Start by choosing the problem, then define the **inputs** (factors) and the **output** (response)
+  you want to measure. Find out which inputs have the biggest effect on the output.
+- **Randomize** the order of the runs to reduce bias from changes over time. **Replicate** runs to see
+  how reliable the results are. Randomization and replication help make conclusions more trustworthy.
+- An **experimental study** changes inputs on purpose and measures the results. An **observational study**
+  records what happens without changing the inputs.
+- Observations can suggest a **hypothesis** (an idea that can be tested). Use an experiment to check it.
+- A common workflow is to prepare a CSV file listing the experiments, run them one by one with the
+  experiment program, and save the results together with metadata about each run. Then analyze the results.
+- **Analysis of variance (ANOVA)** can help determine whether differences between groups are larger
+  than the variation within each group.
